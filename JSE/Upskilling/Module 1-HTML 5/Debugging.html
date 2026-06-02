@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debugging Sandbox Page</title>
+</head>
+<body>
+
+    <h1>Testing the Developer Console Logs</h1>
+    <p>Right-click anywhere on this page and choose <strong>"Inspect"</strong>. Go to the <strong>"Console"</strong> tab to look at variable changes live.</p>
+
+    <button onclick="runTestNumbers()">Click to Run Code Math Trace</button>
+
+    <script>
+        console.log("Hello! The page loaded successfully.");
+
+        function runTestNumbers() {
+            var countValue = 5;
+            console.log("Starting calculation trace. Initial countValue is: ", countValue);
+            
+            countValue = countValue * 10;
+            console.log("Calculation processed! The new countValue state is: ", countValue);
+            
+            alert("Done! Check the browser console tab to see the messages.");
+        }
+    </script>
+
+</body>
+</html>

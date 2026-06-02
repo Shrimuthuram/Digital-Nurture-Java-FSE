@@ -1,0 +1,28 @@
+body {
+    background-color: #f4f7f6;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+}
+
+.inline-red-heading {
+    color: #ff0000 !important;
+}
+
+header {
+    background-color: #1e293b;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+footer {
+    background-color: #0f172a;
+    color: #94a3b8;
+    padding: 2rem;
+    text-align: center;
+}

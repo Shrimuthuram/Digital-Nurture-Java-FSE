@@ -1,0 +1,25 @@
+.devtools-debug-mode * {
+    outline: 1px solid #ef4444 !important;
+    background: rgba(239, 68, 68, 0.02) !important;
+}
+
+.viewport-canary::after {
+    content: "Desktop Screen Layer Active";
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 0.5rem;
+    font-family: monospace;
+    font-size: 0.75rem;
+    z-index: 9999;
+}
+
+@media (max-width: 768px) {
+    .viewport-canary::after {
+        content: "Simulated Mobile Device Layer Active";
+        background: #b91c1c;
+        color: #ffffff;
+    }
+}

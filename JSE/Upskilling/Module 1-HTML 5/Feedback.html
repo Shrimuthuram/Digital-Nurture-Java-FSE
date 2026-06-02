@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Feedback Form</title>
+</head>
+<body>
+
+    <h2>Tell Us What You Think</h2>
+
+    <p>Double-click the image below to change its size:</p>
+    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=150" alt="Meeting" ondblclick="this.style.width = this.style.width === '300px' ? '150px' : '300px';">
+
+    <br><br>
+
+    <form onsubmit="event.preventDefault();">
+        <label for="phone">Phone Number:</label><br>
+        <input type="text" id="phone" placeholder="10 digits" onblur="if(this.value.length < 10) { alert('Phone must be 10 digits!'); }">
+        
+        <br><br>
+
+        <label for="eventSelect">Choose Event:</label><br>
+        <select id="eventSelect" onchange="document.getElementById('feeDisplay').innerText = 'Fee for this event: ' + this.value;">
+            <option value="$0 (Free)">Town Hall Forum</option>
+            <option value="$20">Cooking Class</option>
+        </select>
+        <p id="feeDisplay">Fee for this event: $0 (Free)</p>
+
+        <label for="feedbackText">Your Review:</label><br>
+        <textarea id="feedbackText" onkeyup="document.getElementById('count').innerText = this.value.length;"></textarea>
+        <p>Characters typed: <span id="count">0</span></p>
+
+        <input type="submit" value="Send Feedback" onclick="alert('Thank you for your feedback click!');">
+    </form>
+
+</body>
+</html>

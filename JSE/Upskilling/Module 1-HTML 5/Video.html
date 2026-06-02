@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Video Invite Page</title>
+</head>
+<body>
+
+    <script>
+        window.onbeforeunload = function() {
+            return "Are you sure you want to leave your form unfinished?";
+        };
+    </script>
+
+    <h1>Watch Our Event Promo</h1>
+    
+    <p id="videoStatus" style="color: orange; font-weight: bold;">Loading video player stream...</p>
+
+    <video width="400" controls oncanplay="document.getElementById('videoStatus').innerText = 'Video ready to play!'; document.getElementById('videoStatus').style.color = 'green';">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Your browser does not support this video tag style.
+    </video>
+
+    <br><br>
+    <p>Type notes here to start page activity progress: <input type="text"></p>
+
+</body>
+</html>

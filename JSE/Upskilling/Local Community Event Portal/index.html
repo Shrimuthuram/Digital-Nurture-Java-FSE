@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neighborhood Connect - Community Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Neighborhood Connect</div>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a><a href="#categories">Categories</a>
+            <a href="#events">Events</a><a href="#gallery">Gallery</a>
+            <a href="#register">Register</a><a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="help.html" target="_blank" class="help-btn">Help Guide</a>
+        </nav>
+    </header>
+
+    <div id="welcomeBanner">
+        <p>Welcome, Resident! Today's <span class="special-offer">Special Offer:</span> Register for 2 events to get a free badge! <span class="highlight">Limited spots!</span></p>
+    </div>
+
+    <section id="home" class="hero reveal">
+        <div class="hero-content">
+            <h1>Bringing Communities Together Through Local Events</h1>
+            <p>Discover neighborhood workshops, charity drives, sports leagues, and cultural festivals happening right around your block.</p>
+            <a href="#events" class="btn btn-primary">Join Community Now</a>
+        </div>
+        <div class="hero-img">
+            <div class="avatar-shapes">
+                <div class="shape circle-blue"></div><div class="shape circle-green"></div><div class="shape circle-yellow"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar reveal">
+        <div class="stat-item"><h2 class="counter-val" data-target="24">0</h2><p>Total Events</p></div>
+        <div class="stat-item"><h2 class="counter-val" data-target="1850">0</h2><p>Participants</p></div>
+        <div class="stat-item"><h2 class="counter-val" data-target="120">0</h2><p>Volunteers</p></div>
+        <div class="stat-item"><h2 class="counter-val" data-target="15">0</h2><p>Communities</p></div>
+    </section>
+
+    <section id="categories" class="container reveal">
+        <h2 class="section-title">Explore Categories</h2>
+        <div class="grid-layout">
+            <div class="cat-card" onclick="autoSelectCategory('Sports')"><div class="cat-icon">⚽</div><h3>Sports</h3><p>Local matches & tournaments.</p></div>
+            <div class="cat-card" onclick="autoSelectCategory('Education')"><div class="cat-icon">📚</div><h3>Education</h3><p>Workshops & tuition camps.</p></div>
+            <div class="cat-card" onclick="autoSelectCategory('Music')"><div class="cat-icon">🎵</div><h3>Music</h3><p>Open mics & concerts.</p></div>
+            <div class="cat-card" onclick="autoSelectCategory('Health')"><div class="cat-icon">🏥</div><h3>Health</h3><p>Yoga panels & checkups.</p></div>
+            <div class="cat-card" onclick="autoSelectCategory('Environment')"><div class="cat-icon">🌱</div><h3>Environment</h3><p>Tree drives & cleanups.</p></div>
+            <div class="cat-card" onclick="autoSelectCategory('Cultural')"><div class="cat-icon">🎭</div><h3>Cultural</h3><p>Art festivals & food expos.</p></div>
+        </div>
+    </section>
+
+    <section class="video-section container reveal">
+        <h2 class="section-title">Annual Gala Invitation Video</h2>
+        <div class="video-box">
+            <video id="promoVideo" controls width="100%">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            </video>
+            <p id="videoMessage"></p>
+        </div>
+    </section>
+
+    <section id="events" class="gray-bg reveal">
+        <div class="container">
+            <h2 class="section-title">Upcoming Community Events</h2>
+            <div class="filter-controls">
+                <input type="text" id="searchBox" placeholder="Search events by name...">
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Sports">Sports</option><option value="Education">Education</option>
+                    <option value="Music">Music</option><option value="Health">Health</option>
+                    <option value="Environment">Environment</option><option value="Cultural">Cultural</option>
+                </select>
+            </div>
+            <div class="grid-layout" id="eventsContainer"></div>
+        </div>
+    </section>
+
+    <section id="register" class="container reveal">
+        <div class="form-wrapper">
+            <h2 class="section-title">Event Registration Sheet</h2>
+            <form id="registrationForm" novalidate>
+                <div class="form-group"><label>Full Name *</label><input type="text" id="regName" placeholder="Your Name" required autofocus><span class="error-text" id="nameError"></span></div>
+                <div class="form-group"><label>Email Address *</label><input type="email" id="regEmail" placeholder="name@domain.com" required><span class="error-text" id="emailError"></span></div>
+                <div class="form-group"><label>Phone Number * (10 Digits)</label><input type="tel" id="regPhone" placeholder="9876543210" required><span class="error-text" id="phoneError"></span></div>
+                <div class="form-group"><label>Preferred Date *</label><input type="date" id="regDate" required><span class="error-text" id="dateError"></span></div>
+                <div class="form-group"><label>Select Event Type *</label>
+                    <select id="regEvent" required>
+                        <option value="">-- Choose Category --</option>
+                        <option value="Sports">Sports Match (Fee: ₹150)</option><option value="Education">Coding Boot (Fee: Free)</option>
+                        <option value="Music">Music Concert (Fee: ₹200)</option><option value="Health">Yoga Session (Fee: Free)</option>
+                        <option value="Environment">Plant Drive (Fee: Free)</option><option value="Cultural">Art Showcase (Fee: ₹100)</option>
+                    </select>
+                    <span class="error-text" id="eventError"></span>
+                    <div id="feeDisplay" class="fee-info">Select an event category to check ticket fees.</div>
+                </div>
+                <div class="form-group"><label>Feedback / Custom Comments</label><textarea id="regMessage" rows="3" placeholder="Tell organizers any custom preferences..."></textarea><p class="char-count" id="charCounter">0 / 250 characters</p></div>
+                <div class="pref-actions"><button type="button" id="clearPrefBtn" class="btn-clear">Clear Form Memories</button></div>
+                <button type="submit" class="btn btn-primary btn-block">Confirm Registration</button>
+                <div class="output-box"><output id="formOutput"></output></div>
+            </form>
+        </div>
+    </section>
+
+    <section class="geo-banner text-center reveal">
+        <h2>Find Nearest Municipal Event Center</h2>
+        <p>Grant location tracking permission to load coordination coordinates instantly.</p>
+        <button id="findNearbyBtn" class="btn btn-secondary">Find Nearby Events</button>
+        <p id="geoOutput"></p>
+    </section>
+
+    <section id="gallery" class="container reveal">
+        <h2 class="section-title">Past Events Gallery</h2>
+        <p class="text-center" style="margin-top:-20px; margin-bottom:20px; color:gray; font-size:0.9rem;">Double click any image snapshot to expand view window frame.</p>
+        <div class="table-container">
+            <table class="gallery-table">
+                <caption>Chronicle image records presenting active citizen involvement boards</caption>
+                <tbody>
+                    <tr>
+                        <td><img src="https://picsum.photos/id/26/300/200" alt="Run" title="Charity Marathon Run" class="gal-img"></td>
+                        <td><img src="https://picsum.photos/id/24/300/200" alt="Lab" title="Youth Coding Workshop" class="gal-img"></td>
+                        <td><img src="https://picsum.photos/id/112/300/200" alt="Live" title="Acoustic Musical Evening" class="gal-img"></td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://picsum.photos/id/103/300/200" alt="Tree" title="Green Tree Planting" class="gal-img"></td>
+                        <td><img src="https://picsum.photos/id/102/300/200" alt="Bake" title="Neighborhood Baking Boot" class="gal-img"></td>
+                        <td><img src="https://picsum.photos/id/42/300/200" alt="Expo" title="Fine Arts District Gallery" class="gal-img"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div id="imageModal" class="modal">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalTargetImg" alt="Expanded image">
+        <p id="modalCaption"></p>
+    </div>
+
+    <section class="gray-bg reveal">
+        <div class="container">
+            <h2 class="section-title">What Residents Say</h2>
+            <div class="grid-layout">
+                <div class="test-card"><p>"The environment drive saved our local avenue block lanes."</p><h4>- Sarah M., Ward 4</h4></div>
+                <div class="test-card"><p>"Excellent system tracking. My kids loved the baking workshop camps."</p><h4>- Rajesh Kumar</h4></div>
+                <div class="test-card"><p>"Booking entry cards through this portal dashboard is extremely fast."</p><h4>- David L.</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container reveal">
+        <div class="grid-layout" style="align-items: center;">
+            <div><h2>About Neighborhood Connect</h2><p>We are a localized taskforce group building direct links between active residents and city council plans through educational workshops, sports matches, and green care assemblies.</p></div>
+            <div class="badge-grid"><div class="badge-item">Verified Center</div><div class="badge-item">Secure Track</div><div class="badge-item">100% Free Info</div><div class="badge-item">Eco-Friendly Plan</div></div>
+        </div>
+    </section>
+
+    <section id="contact" class="gray-bg reveal">
+        <div class="container grid-layout">
+            <div class="contact-info"><h2>Get In Touch</h2><p><strong>📍 Address:</strong> Municipal Main Compound, Puducherry</p><p><strong>✉️ Email:</strong> support@neighborhoodconnect.local</p><p><strong>📞 Phone:</strong> +91 98765 43210</p></div>
+            <div class="contact-box">
+                <form onsubmit="event.preventDefault(); alert('Message pushed to support queue lines safely!'); this.reset();">
+                    <input type="text" placeholder="Your Name" required class="form-input">
+                    <input type="email" placeholder="Your Email Address" required class="form-input">
+                    <textarea placeholder="Write message summary here..." required class="form-input" rows="3"></textarea>
+                    <button type="submit" class="btn btn-primary">Send Note</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div><h3>Neighborhood Connect</h3><p>Uniting residents since 2026.</p></div>
+            <div class="footer-links"><h4>Quick Links</h4><a href="#home">Home</a><a href="#events">Events</a><a href="#register">Register</a></div>
+            <div><h4>Social Handles</h4><p>🔵 Facebook | 📸 Instagram | 🐦 Twitter</p></div>
+        </div>
+        <div class="footer-base"><p>&copy; 2026 Neighborhood Connect Taskforce. All rights reserved.</p></div>
+    </footer>
+
+    <button id="backToTop">▲</button>
+    <script src="script.js"></script>
+</body>
+</html>
